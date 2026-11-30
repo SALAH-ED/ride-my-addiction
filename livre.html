@@ -9,8 +9,8 @@
 
   Called as livre.html?lang=de&country=AT. To point an edition to its exact
   Amazon page, fill PRODUCT with the ASIN (the 10-character code in the
-  Amazon address, e.g. B0XXXXXXXX). Without an ASIN, the page searches the
-  title on the reader's Amazon store.
+  Amazon address, e.g. B0XXXXXXXX). Without an ASIN, the page lists the
+  author's books on the reader's Amazon store.
 -->
 <html lang="fr">
 <head>
@@ -33,8 +33,13 @@
     es: "El dulce veneno", it: "Il dolce veleno", nl: "Het zoete gif", pl: "Słodka trucizna",
     sv: "Det söta giftet", ru: "Сладкий яд", ja: "甘い毒", ko: "달콤한 독", zh: "甜蜜的毒藥",
   };
-  // ASIN of each edition, by language. Example: de: "B0XXXXXXXX".
-  const PRODUCT = {};
+  // ASIN of each edition, by language (found on amazon.de, November 2026).
+  // Russian and Korean: not found yet, the author search is used instead.
+  const PRODUCT = {
+    en: "B0H3JZYQD2", fr: "B0H3K5HPXB", de: "B0H3TQ3YWL", es: "B0H4FBXTPX", it: "B0H6Y7SY7K",
+    nl: "B0H6ZW1FC8", sv: "B0HT8DKF5Z", pl: "B0HT9PYDKP", ja: "B0HT7WLVS5", zh: "B0H64ZQV9T",
+    ar: "B0H4X5F1HQ",
+  };
   const STORE_BY_COUNTRY = {
     FR: "amazon.fr", BE: "amazon.com.be", CH: "amazon.de", DE: "amazon.de", AT: "amazon.de",
     ES: "amazon.es", IT: "amazon.it", NL: "amazon.nl", PL: "amazon.pl", SE: "amazon.se",
@@ -52,7 +57,8 @@
   const title = TITLES[lang] || TITLES.en;
   const target = PRODUCT[lang]
     ? `https://www.${store}/dp/${PRODUCT[lang]}`
-    : `https://www.${store}/s?k=${encodeURIComponent(title + " Keavan O'Braely")}&i=stripbooks`;
+    // Author filter: a plain keyword search turns "Keavan" into "Kevin".
+    : `https://www.${store}/s?i=stripbooks&rh=${encodeURIComponent("p_27:Keavan O'Braely")}`;
 
   const link = document.createElement("a");
   link.href = target;
