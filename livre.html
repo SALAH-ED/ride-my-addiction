@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  Redirect page for the app's "Get the book" button.
+
+  Publish it next to privacy-policy.html (https://salah-ed.github.io/ride-my-addiction/livre.html),
+  then set BOOK_LINK_URL in core/book.py to
+  "https://salah-ed.github.io/ride-my-addiction/livre.html?lang={lang}&country={country}".
+  From then on, editing this page changes the links of every installed app.
+
+  Called as livre.html?lang=de&country=AT. To point an edition to its exact
+  Amazon page, fill PRODUCT with the ASIN (the 10-character code in the
+  Amazon address, e.g. B0XXXXXXXX). Without an ASIN, the page searches the
+  title on the reader's Amazon store.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Sweet Poison</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #060C18; color: #E6ECF5;
+         display: flex; min-height: 100vh; align-items: center; justify-content: center; margin: 0; }
+  a { color: #5FD3BC; }
+</style>
+</head>
+<body>
+<p id="msg">…</p>
+<script>
+  // Title of each edition (searched when no ASIN is known).
+  const TITLES = {
+    fr: "Le Doux Poison", en: "The Sweet Poison", ar: "السمّ الحلو", de: "Das süße Gift",
+    es: "El dulce veneno", it: "Il dolce veleno", nl: "Het zoete gif", pl: "Słodka trucizna",
+    sv: "Det söta giftet", ru: "Сладкий яд", ja: "甘い毒", ko: "달콤한 독", zh: "甜蜜的毒藥",
+  };
+  // ASIN of each edition, by language. Example: de: "B0XXXXXXXX".
+  const PRODUCT = {};
+  const STORE_BY_COUNTRY = {
+    FR: "amazon.fr", BE: "amazon.com.be", CH: "amazon.de", DE: "amazon.de", AT: "amazon.de",
+    ES: "amazon.es", IT: "amazon.it", NL: "amazon.nl", PL: "amazon.pl", SE: "amazon.se",
+    GB: "amazon.co.uk", US: "amazon.com", CA: "amazon.ca", JP: "amazon.co.jp",
+  };
+  const STORE_BY_LANG = {
+    fr: "amazon.fr", de: "amazon.de", es: "amazon.es", it: "amazon.it", nl: "amazon.nl",
+    pl: "amazon.pl", sv: "amazon.se", ja: "amazon.co.jp",
+  };
+
+  const params = new URLSearchParams(location.search);
+  const lang = (params.get("lang") || "en").toLowerCase();
+  const country = (params.get("country") || "").toUpperCase();
+  const store = STORE_BY_COUNTRY[country] || STORE_BY_LANG[lang] || "amazon.com";
+  const title = TITLES[lang] || TITLES.en;
+  const target = PRODUCT[lang]
+    ? `https://www.${store}/dp/${PRODUCT[lang]}`
+    : `https://www.${store}/s?k=${encodeURIComponent(title + " Keavan O'Braely")}&i=stripbooks`;
+
+  const link = document.createElement("a");
+  link.href = target;
+  link.textContent = title;
+  document.getElementById("msg").replaceChildren(link);
+  location.replace(target);
+</script>
+</body>
+</html>
