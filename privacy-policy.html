@@ -38,7 +38,7 @@
 <h1>Ride My Addiction</h1>
 <p class="muted">Politique de confidentialité · Privacy Policy<br>
 Éditeur / Publisher : VotrA LLC · Contact : support@votracompany.com<br>
-Version 1.0 — en vigueur au / effective 16 novembre 2026</p>
+Version 1.1 — en vigueur au / effective 28 décembre 2026</p>
 
 <nav aria-label="Langue / Language">
   <a href="#fr">Français</a>
@@ -80,7 +80,7 @@ Version 1.0 — en vigueur au / effective 16 novembre 2026</p>
   <tr><td>Préférences (langue, humour, choix concernant la publicité)</td><td>Respecter vos réglages</td></tr>
 </table>
 </div>
-<p>Certaines de ces informations concernent votre santé ou vos consommations : ce sont des données sensibles. Elles restent sur l'appareil. <strong>La base locale n'est pas chiffrée par l'application</strong> : elle est protégée par le cloisonnement d'Android et, le cas échéant, par le verrouillage et le chiffrement de votre téléphone. Le code PIN de l'application limite l'accès à l'écran, pas au stockage. Selon les réglages de votre téléphone, la sauvegarde Android de votre compte Google peut inclure les données des applications ; vous pouvez la désactiver dans les paramètres du système.</p>
+<p>Certaines de ces informations concernent votre santé ou vos consommations : ce sont des données sensibles. Elles restent sur l'appareil. <strong>Ces données sont chiffrées par l'application</strong> sur votre appareil, en plus du cloisonnement d'Android et, le cas échéant, du verrouillage et du chiffrement de votre téléphone. La clé de chiffrement reste sur l'appareil : quelqu'un qui obtient un accès complet au téléphone (appareil « rooté », outil d'analyse) pourrait quand même les lire. Le code PIN de l'application limite l'accès à l'écran. Les données de l'application <strong>sont exclues de la sauvegarde Android vers votre compte Google</strong> ; seul le transfert direct vers un nouveau téléphone (câble ou connexion entre appareils) peut les copier, toujours chiffrées.</p>
 <p>La conversation du « Sanctuaire » est gardée en mémoire le temps de la session seulement ; elle n'est pas enregistrée dans la base locale.</p>
 
 <h2>4. Publicité : Google AdMob</h2>
@@ -114,6 +114,7 @@ Version 1.0 — en vigueur au / effective 16 novembre 2026</p>
   <li><strong>Recherche d'aide à proximité</strong> : le bouton correspondant ouvre Google Maps avec une recherche contenant le pays et la ville que vous avez saisis. L'application ne lit jamais votre position GPS ; Google Maps applique ses propres règles.</li>
   <li><strong>Annuaire de lignes d'écoute</strong> : un lien ouvre le site externe findahelpline.com dans votre navigateur.</li>
   <li><strong>Copie et export</strong> : le message pour un proche et l'export de votre historique (format CSV) sont copiés dans le presse-papiers ; vous décidez où les coller.</li>
+  <li><strong>Fichier de sauvegarde</strong> : « Ma sauvegarde » crée, seulement si vous le demandez, un fichier de vos données chiffré avec un mot de passe que vous choisissez. Vous décidez où l'enregistrer ; si vous choisissez un espace en ligne, ce service reçoit le fichier chiffré. Nous n'avons accès ni au fichier ni au mot de passe, et nous ne pouvons pas le retrouver.</li>
 </ul>
 
 <h2>8. Autorisations Android</h2>
@@ -121,13 +122,13 @@ Version 1.0 — en vigueur au / effective 16 novembre 2026</p>
   <li><strong>Accès à internet et état du réseau</strong> : nécessaires au bandeau publicitaire.</li>
   <li><strong>Identifiant publicitaire</strong> (<code>AD_ID</code>) et autorisations publicitaires associées d'Android : ajoutés par le composant Google Mobile Ads.</li>
 </ul>
-<p>L'application ne demande ni la localisation, ni l'appareil photo, ni les contacts, ni les fichiers, et n'enregistre aucun son.</p>
+<p>L'application ne demande ni la localisation, ni l'appareil photo, ni les contacts, ni les fichiers, et n'enregistre aucun son. Pour une sauvegarde, Android ne lui confie que le fichier que vous désignez.</p>
 
 <h2>9. Conservation, suppression et vos droits</h2>
 <ul>
   <li>Vos données locales sont conservées jusqu'à ce que vous les effaciez.</li>
   <li><strong>Tout effacer</strong> : écran « Entraide » &gt; « Sécurité &amp; données » &gt; « Effacer toutes mes données » (deux appuis pour confirmer). L'effacement est définitif. L'option « Code oublié ? » de l'écran de verrouillage efface également tout.</li>
-  <li><strong>Exporter</strong> : « Exporter mon historique » copie vos check-ins et votre journal au format CSV.</li>
+  <li><strong>Exporter</strong> : « Exporter mon historique » copie vos check-ins et votre journal au format CSV. « Ma sauvegarde » enregistre l'ensemble dans un fichier protégé, que « Effacer toutes mes données » ne supprime pas : effacez-le vous-même là où vous l'avez rangé.</li>
   <li><strong>Désinstaller</strong> l'application supprime ses données de l'appareil.</li>
 </ul>
 <p>Comme l'éditeur ne détient aucune de vos données, il ne peut ni les consulter, ni les restaurer, ni les supprimer à votre place. Pour les données traitées par Google dans le cadre de la publicité, vous pouvez exercer vos droits auprès de Google. Selon votre pays (par exemple RGPD dans l'Union européenne), vous disposez de droits d'accès, de rectification, d'effacement, d'opposition et de réclamation auprès de votre autorité de protection des données. Pour toute demande : support@votracompany.com.</p>
@@ -190,7 +191,7 @@ Version 1.0 — en vigueur au / effective 16 novembre 2026</p>
   <tr><td>Preferences (language, humour, advertising choice)</td><td>Honouring your settings</td></tr>
 </table>
 </div>
-<p>Some of this information relates to your health or substance use: it is sensitive data. It stays on the device. <strong>The local database is not encrypted by the app</strong>: it is protected by Android's app sandbox and, where enabled, by your phone's lock screen and device encryption. The app PIN restricts access to the screen, not to the storage. Depending on your phone settings, Android backup to your Google account may include app data; you can turn it off in system settings.</p>
+<p>Some of this information relates to your health or substance use: it is sensitive data. It stays on the device. <strong>This data is encrypted by the app</strong> on your device, on top of Android's app sandbox and, where enabled, your phone's lock screen and device encryption. The encryption key stays on the device: someone who gains full access to the phone (rooted device, forensic tool) could still read it. The app PIN restricts access to the screen. App data is <strong>excluded from Android backup to your Google account</strong>; only a direct transfer to a new phone (cable or device-to-device connection) can copy it, still encrypted.</p>
 <p>The "Sanctuary" conversation is held in memory for the current session only; it is not written to the local database.</p>
 
 <h2>4. Advertising: Google AdMob</h2>
@@ -224,6 +225,7 @@ Version 1.0 — en vigueur au / effective 16 novembre 2026</p>
   <li><strong>Nearby help search</strong>: the corresponding button opens Google Maps with a search containing the country and city you typed. The app never reads your GPS position; Google Maps applies its own rules.</li>
   <li><strong>Helpline directory</strong>: a link opens the external site findahelpline.com in your browser.</li>
   <li><strong>Copy and export</strong>: the message for a loved one and the export of your history (CSV format) are copied to the clipboard; you decide where to paste them.</li>
+  <li><strong>Backup file</strong>: "Ma sauvegarde" (My backup) creates, only when you ask for it, a file of your data encrypted with a password you choose. You decide where to save it; if you pick an online storage service, that service receives the encrypted file. We have access to neither the file nor the password, and we cannot recover it.</li>
 </ul>
 
 <h2>8. Android permissions</h2>
@@ -231,13 +233,13 @@ Version 1.0 — en vigueur au / effective 16 novembre 2026</p>
   <li><strong>Internet access and network state</strong>: needed for the ad banner.</li>
   <li><strong>Advertising ID</strong> (<code>AD_ID</code>) and Android's related advertising permissions: added by the Google Mobile Ads component.</li>
 </ul>
-<p>The app does not request location, camera, contacts or files, and does not record any audio.</p>
+<p>The app does not request location, camera, contacts or files, and does not record any audio. For a backup, Android only hands it the one file you point at.</p>
 
 <h2>9. Retention, deletion and your rights</h2>
 <ul>
   <li>Your local data is kept until you erase it.</li>
   <li><strong>Erase everything</strong>: "Entraide" (Support) screen &gt; "Sécurité &amp; données" (Security &amp; data) &gt; "Effacer toutes mes données" (Erase all my data), two taps to confirm. Erasure is permanent. The "Forgot code?" option on the lock screen also erases everything.</li>
-  <li><strong>Export</strong>: "Exporter mon historique" (Export my history) copies your check-ins and journal in CSV format.</li>
+  <li><strong>Export</strong>: "Exporter mon historique" (Export my history) copies your check-ins and journal in CSV format. "Ma sauvegarde" (My backup) saves everything in a protected file, which "Erase all my data" does not remove: delete it yourself where you stored it.</li>
   <li><strong>Uninstalling</strong> the app removes its data from the device.</li>
 </ul>
 <p>Because the publisher holds none of your data, it cannot view, restore or delete it on your behalf. For data processed by Google for advertising, you can exercise your rights with Google. Depending on your country (for example GDPR in the European Union, or US state privacy laws), you may have rights of access, rectification, erasure and objection, and the right to complain to your data protection authority. We do not sell your personal information. For any request: support@votracompany.com.</p>
